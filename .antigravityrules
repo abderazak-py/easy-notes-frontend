@@ -1,0 +1,59 @@
+# Antigravity Project Rules — Easy Notes Frontend
+
+These rules are specific to the Antigravity AI agent and incorporate the project's React standards.
+
+---
+
+## React Enterprise Standards
+
+The following standards are imported from `RULES for react.md` and are mandatory for all code generation:
+
+### 1. Architecture (Clean Architecture)
+- **src/app**: Global setup.
+- **src/features/[feature]**: Vertical slices with `api/`, `components/`, `hooks/`, `stores/`, `types/`, `utils/`.
+- **src/shared**: Reusable utilities, components, and services.
+- **src/pages**: Thin route-level components.
+
+### 2. TypeScript Mandatory
+- No `any`. Use `unknown` or explicit types.
+- `strict: true` in `tsconfig.json`.
+- Explicit return types for non-trivial functions.
+
+### 3. State Management
+- **Local**: `useState` / `useReducer`.
+- **Server**: **TanStack Query** (Single source of truth for remote data).
+- **Global**: **Zustand** (Single-responsibility slices).
+
+### 4. Component Design
+- **Presentational**: Props-driven, no store/API access, JSX only.
+- **Smart (Hooks)**: Custom hooks manage logic and state (Controller/Bloc pattern).
+- Max 200 lines per component file.
+
+### 5. API Layer
+- Encapsulated in `features/[feature]/api/`.
+- No direct `fetch` or `axios` in components.
+- Typed promises and DTOs.
+
+### 6. Performance
+- Route-level code splitting (`React.lazy`).
+- List virtualization for >100 items.
+- Avoid premature memoization.
+
+### 7. Testing
+- Target: 80%+ coverage on utils/hooks.
+- Use **MSW** for API mocking.
+- Test behavior, not implementation.
+
+---
+
+## AI Agent Specific Instructions
+
+- **Antigravity** must always verify the folder structure before creating new files.
+- Ensure all new features follow the vertical slice pattern in `src/features/`.
+- Prioritize using existing `shared/` components before creating new ones.
+- Always include descriptive JSDoc for exported entities.
+- Follow the naming conventions strictly as defined in the rules.
+
+---
+
+*Last Updated: 2026-04-28*
